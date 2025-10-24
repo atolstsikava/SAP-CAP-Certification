@@ -9,7 +9,7 @@ public class QuizPanel extends JPanel {
     private List<Question> questions;
     private int currentQuestionIndex = 0;
     private List<List<Integer>> userAnswers;
-    private final JLabel questionLabel;
+    private final JTextArea questionLabel;
     private final JPanel answersPanel;
     private final JButton nextButton;
     private final JButton prevButton;
@@ -39,9 +39,24 @@ public class QuizPanel extends JPanel {
         add(mainContentPanel, BorderLayout.CENTER);
 
         // Заголовок вопроса
-        questionLabel = new JLabel("", SwingConstants.CENTER);
+        questionLabel = new JTextArea(); // Создаем JTextArea
+        questionLabel.setEditable(false); // Запрещаем редактирование
+        questionLabel.setLineWrap(true); // Включаем перенос слов
+        questionLabel.setWrapStyleWord(true); // Перенос по словам, а не по символам
         questionLabel.setFont(new Font("Arial", Font.BOLD, 18));
-        mainContentPanel.add(questionLabel, BorderLayout.NORTH);
+        questionLabel.setBackground(mainContentPanel.getBackground()); // Устанавливаем фон такой же, как у родительской панели
+        questionLabel.setBorder(BorderFactory.createEmptyBorder()); // Убираем границу JTextArea
+
+        // Оборачиваем JTextArea в JScrollPane, чтобы обеспечить правильное отображение переноса.
+        // Хотя для заголовка это может быть избыточно, это хорошая практика для JTextArea.
+        // Если вы уверены, что не будет скроллбара, можно и без JScrollPane.
+        // Однако для корректной работы с компоновщиками JTextArea часто ведет себя лучше внутри JScrollPane.
+        JScrollPane scrollPane = new JScrollPane(questionLabel);
+        scrollPane.setBorder(null); // Убираем границу с JScrollPane
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER); // Отключаем скроллбар
+        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER); // Отключаем скроллбар
+
+        mainContentPanel.add(scrollPane, BorderLayout.NORTH);
 
         // Панель для вариантов ответов
         answersPanel = new JPanel();
